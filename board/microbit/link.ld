@@ -1,6 +1,8 @@
-# Cortex-M0 doesn't know where is main(), so they rely on first 4 bytes in memory:
-# 0x0: First value of SP
-# 0x4: Address of Reset_Handler function
+/*
+ * Cortex-M0 doesn't know where is main(), so they rely on first 8 bytes in memory:
+ * 0x0: First value of SP
+ * 0x4: Address of Reset_Handler function
+ */
 
 ENTRY(Reset_Handler)
 
