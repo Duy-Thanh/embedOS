@@ -6,7 +6,8 @@ extern uint32_t _stack_top;
 
 void Reset_Handler(void);
 
-typedef struct {
+typedef struct
+{
     uint32_t *initial_sp;
     void (*reset)(void);
 } vector_table_t;
@@ -17,7 +18,8 @@ static const vector_table_t vectors = {
     .reset      = Reset_Handler,
 };
 
-void Reset_Handler(void) {
+void Reset_Handler(void)
+{
     volatile uint32_t count = 0;
 
     for (;;) {
