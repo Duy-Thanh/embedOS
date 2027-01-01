@@ -7,9 +7,7 @@ extern uint32_t _sidata[];
 extern uint32_t _sdata[], _edata[];
 extern uint32_t _sbss[], _ebss[];
 
-/* experimental variables */
-volatile uint32_t x = 5;
-volatile uint32_t y;
+int main(void);
 
 void Reset_Handler(void);
 
@@ -37,10 +35,10 @@ void Reset_Handler(void)
     for (uint32_t *dst = _sbss; dst < _ebss; dst++) {
         *dst = 0;
     }
-    
-    volatile uint32_t count = 0;
+
+    main();
 
     for (;;) {
-        count = count + 1;
+        /* main khong duoc phep thoat; neu thoat thi dung o day */
     }
 }
