@@ -59,7 +59,7 @@ __attribute__((naked)) void SVC_Handler(void)
 void arch_start_first_task(uint32_t* sp)
 {
     arch_first_sp = sp;
-    __asm volatile("cpsie 1 \n svc 0" ::: "memory");
+    __asm volatile("cpsie i \n svc 0" ::: "memory");
 
     for (;;)
     {

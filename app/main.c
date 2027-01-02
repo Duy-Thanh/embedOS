@@ -6,10 +6,15 @@ uint32_t *sp_a;
 
 static void task_a(void *arg)
 {
-    (void)arg;
-    for (;;)
+    console_puts("task_a running\n");
+    if (arg == (void *)0x1234)
     {
-        // loop
+        console_puts("arg ok\n");
+    }
+
+    for (;;) 
+    {
+
     }
 }
 
@@ -20,6 +25,8 @@ int main(void)
 
     sp_a = arch_stack_init(&stack_a[64], task_a, (void *)0x1234);
     console_puts("stack ready!\n");
+
+    arch_start_first_task(sp_a);
 
     for (;;) 
     {
