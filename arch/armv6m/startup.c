@@ -10,17 +10,41 @@ extern uint32_t _sbss[], _ebss[];
 int main(void);
 
 void Reset_Handler(void);
+void SVC_Handler(void);
+
+static void HardFault_Handler(void)
+{
+    for (;;)
+    {
+        // Stop here to trace in GDB
+    }
+}
+
+static void Default_Handler(void)
+{
+    for (;;)
+    {
+
+    }
+}
 
 typedef struct
 {
     uint32_t *initial_sp;
-    void (*reset)(void);
+    void (*handlers[15])(void);
 } vector_table_t;
 
 __attribute__((section(".vectors"), used))
 static const vector_table_t vectors = {
     .initial_sp = &_stack_top,
-    .reset      = Reset_Handler,
+    .handlers   = {
+        [0]  = Reset_Handler,
+        [1]  = Default_Handler, // NMI
+        [2]  = HardFault_Handler,
+        [10] = SVC_Handler,
+        [13] = Default_Handler,     /* PendSV    */
+        [14] = Default_Handler,     /* SysTick   */
+    },
 };
 
 void Reset_Handler(void)
