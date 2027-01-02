@@ -27,11 +27,14 @@ void Reset_Handler(void)
 {
     /* Copy .data from flash to RAM */
     const uint32_t *src = _sidata;
+
+    // Copy loop from _sdata to _edata
     for (uint32_t *dst = _sdata; dst < _edata; dst++) {
         *dst = *src++;
     }
 
     /* Clear .bss to 0 */
+    // Simple! Set from _sbss to _ebss to zero
     for (uint32_t *dst = _sbss; dst < _ebss; dst++) {
         *dst = 0;
     }
